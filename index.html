@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Integrales Definidas — Cálculo Integral ENAP</title>
+
+<!-- MathJax -->
+<script>
+MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet"/>
+
+<style>
+/* ==================== RESET & BASE ==================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:        #0a192f;
+  --navy2:       #112240;
+  --navy3:       #1e3a5f;
+  --gold:        #c9a227;
+  --gold-light:  #e8c547;
+  --accent:      #64b5f6;
+  --text:        #e8f1f8;
+  --muted:       #8892b0;
+  --card:        rgba(17,34,64,0.95);
+  --success:     #4ade80;
+  --error:       #f87171;
+  --border:      rgba(100,181,246,0.2);
+  --radius:      12px;
+  --shadow:      0 8px 32px rgba(0,0,0,0.4);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Open Sans', sans-serif;
+  background: var(--navy);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+h1,h2,h3,h4 { font-family: 'Oswald', sans-serif; letter-spacing: 0.5px; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--gold-light); }
+
+/* ==================== PROGRESS BAR ==================== */
+#progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--accent));
+  width: 0%; z-index: 9999; transition: width 0.1s;
+}
+
+/* ==================== NAV ==================== */
+nav {
+  position: sticky; top: 0; z-index: 999;
+  background: rgba(10,25,47,0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 1rem;
+}
+.nav-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 60px;
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'Oswald', sans-serif; font-size: 1.1rem;
+  color: var(--gold); font-weight: 700;
+}
+.nav-brand .anchor { font-size: 1.4rem; }
+.nav-links {
+  display: flex; gap: 4px; list-style: none; flex-wrap: wrap;
+}
+.nav-links a {
+  padding: 6px 12px; border-radius: 6px;
+  font-size: 0.8rem; color: var(--muted);
+  transition: all 0.25s; font-weight: 600;
+  white-space: nowrap;
+}
+.nav-links a:hover, .nav-links a.active {
+  background: var(--navy3); color: var(--gold);
+}
+@media(max-width:768px){
+  .nav-links { display: none; }
+}
+
+/* ==================== HERO ==================== */
+.hero {
+  min-height: 92vh;
+  background: linear-gradient(135deg, #0a192f 0%, #0d2137 50%, #0a1f3a 100%);
+  display: flex; align-items: center; justify-content: center;
+  text-align: center; padding: 4rem 1.5rem;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 80%, rgba(100,181,246,0.07) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(201,162,39,0.07) 0%, transparent 50%);
+}
+.hero-content { position: relative; max-width: 900px; }
+.hero-badge {
+  display: inline-block;
+  background: rgba(201,162,39,0.15);
+  border: 1px solid var(--gold);
+  color: var(--gold); font-family: 'Oswald', sans-serif;
+  font-size: 0.85rem; letter-spacing: 3px;
+  padding: 6px 20px; border-radius: 30px; margin-bottom: 1.5rem;
+}
+.hero h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1.1; margin-bottom: 1rem;
+  background: linear-gradient(135deg, #fff 30%, var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero p {
+  font-size: 1.15rem; color: var(--muted);
+  max-width: 650px; margin: 0 auto 2rem;
+}
+.hero-formula {
+  font-size: 1.3rem; color: var(--accent);
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1rem 2rem;
+  display: inline-block; margin-bottom: 2rem;
+}
+.btn {
+  display: inline-block; padding: 12px 28px;
+  background: var(--gold); color: var(--navy);
+  font-family: 'Oswald', sans-serif; font-size: 1rem;
+  font-weight: 700; letter-spacing: 1px;
+  border-radius: 8px; border: none; cursor: pointer;
+  transition: all 0.3s;
+}
+.btn:hover {
+  background: var(--gold-light); transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(201,162,39,0.3);
+}
+.btn-outline {
+  background: transparent; border: 2px solid var(--gold);
+  color: var(--gold); margin-left: 12px;
+}
+.btn-outline:hover { background: var(--gold); color: var(--navy); }
+
+.scroll-hint {
+  position: absolute; bottom: 2rem; left: 50%;
+  transform: translateX(-50%);
+  color: var(--muted); font-size: 0.85rem; text-align: center;
+  animation: bounce 2s infinite;
+}
+.scroll-hint::before { content: '▼'; display: block; font-size: 1.2rem; }
+@keyframes bounce {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50%      { transform: translateX(-50%) translateY(8px); }
+}
+
+/* ==================== SECTIONS ==================== */
+section { padding: 5rem 1.5rem; }
+section:nth-child(even) { background: var(--navy2); }
+.container { max-width: 1100px; margin: 0 auto; }
+
+.section-header { text-align: center; margin-bottom: 3rem; }
+.section-header .label {
+  font-size: 0.8rem; letter-spacing: 3px; color: var(--gold);
+  font-family: 'Oswald', sans-serif; text-transform: uppercase;
+  display: block; margin-bottom: 0.5rem;
+}
+.section-header h2 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  color: #fff; margin-bottom: 0.75rem;
+}
+.section-header p { color: var(--muted); max-width: 600px; margin: 0 auto; }
+.gold-line {
+  width: 60px; height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--accent));
+  margin: 1rem auto 0; border-radius: 2px;
+}
+
+/* ==================== CARDS ==================== */
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.5rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s, border-color 0.3s;
+}
+.card:hover { transform: translateY(-4px); border-color: rgba(100,181,246,0.4); }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* ==================== APPLICATIONS SECTION ==================== */
+.app-card {
+  background: var(--card); border-radius: var(--radius);
+  border: 1px solid var(--border); padding: 1.5rem;
+  display: flex; gap: 1rem; align-items: flex-start;
+  transition: transform 0.3s, border-color 0.3s;
+}
+.app-card:hover { transform: translateY(-3px); border-color: var(--gold); }
+.app-icon {
+  font-size: 2rem; flex-shrink: 0;
+  width: 56px; height: 56px;
+  background: rgba(201,162,39,0.12);
+  border-radius: 10px; display: flex;
+  align-items: center; justify-content: center;
+}
+.app-card h4 { font-family: 'Oswald', sans-serif; color: var(--gold); margin-bottom: 0.3rem; }
+.app-card p  { font-size: 0.9rem; color: var(--muted); }
+
+/* ==================== FORMULA BOXES ==================== */
+.formula-box {
+  background: linear-gradient(135deg, var(--navy3), var(--navy2));
+  border: 2px solid var(--gold);
+  border-radius: var(--radius); padding: 1.5rem 2rem;
+  text-align: center; margin: 1.5rem 0;
+  font-size: 1.1rem;
+}
+.formula-box.blue { border-color: var(--accent); }
+.formula-label {
+  font-family: 'Oswald', sans-serif; font-size: 0.8rem;
+  letter-spacing: 2px; color: var(--gold);
+  display: block; margin-bottom: 0.5rem;
+}
+
+/* ==================== SIGMA SECTION ==================== */
+.sigma-table {
+  width: 100%; border-collapse: collapse; margin: 1.5rem 0;
+  font-size: 0.95rem;
+}
+.sigma-table th {
+  background: var(--navy3); color: var(--gold);
+  font-family: 'Oswald', sans-serif; padding: 10px 14px;
+  text-align: left; border-bottom: 2px solid var(--gold);
+}
+.sigma-table td {
+  padding: 10px 14px; border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.sigma-table tr:hover td { background: rgba(100,181,246,0.05); }
+
+/* ==================== RIEMANN VISUALIZER ==================== */
+.viz-wrapper {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+#riemannCanvas {
+  width: 100%; border-radius: 8px; display: block;
+  border: 1px solid var(--border);
+}
+.viz-controls {
+  margin-top: 1rem; display: flex;
+  flex-wrap: wrap; gap: 1rem; align-items: center;
+}
+.control-group { display: flex; flex-direction: column; gap: 4px; }
+.control-group label { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+input[type="range"] {
+  -webkit-appearance: none; width: 200px; height: 6px;
+  border-radius: 3px; background: var(--navy3);
+  outline: none; cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 18px; height: 18px;
+  border-radius: 50%; background: var(--gold); cursor: pointer;
+}
+.method-btns { display: flex; gap: 8px; }
+.method-btn {
+  padding: 6px 14px; border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--navy); color: var(--muted);
+  cursor: pointer; font-size: 0.85rem; font-weight: 600;
+  transition: all 0.25s;
+}
+.method-btn.active, .method-btn:hover {
+  background: var(--navy3); color: var(--accent);
+  border-color: var(--accent);
+}
+.viz-stats {
+  margin-top: 1rem; display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem;
+}
+.stat-box {
+  background: var(--navy2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.75rem; text-align: center;
+}
+.stat-box .val { font-size: 1.3rem; font-weight: 700; color: var(--accent); }
+.stat-box .lbl { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+
+/* ==================== PROPERTIES ==================== */
+.prop-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.2rem 1.5rem;
+  border-left: 4px solid var(--gold);
+  transition: transform 0.25s;
+}
+.prop-card:hover { transform: translateX(6px); }
+.prop-card .num {
+  font-family: 'Oswald', sans-serif; font-size: 0.8rem;
+  color: var(--gold); letter-spacing: 2px; margin-bottom: 0.4rem;
+}
+.prop-card p { color: var(--muted); font-size: 0.9rem; margin-top: 0.4rem; }
+.props-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+/* ==================== TFC ==================== */
+.tfc-steps {
+  display: flex; flex-direction: column; gap: 1.2rem;
+  counter-reset: step;
+}
+.tfc-step {
+  display: flex; gap: 1.2rem; align-items: flex-start;
+}
+.tfc-step::before {
+  counter-increment: step; content: counter(step);
+  width: 36px; height: 36px; flex-shrink: 0;
+  background: var(--gold); color: var(--navy);
+  border-radius: 50%; display: flex; align-items: center;
+  justify-content: center; font-family: 'Oswald', sans-serif;
+  font-weight: 700; font-size: 1rem;
+}
+.tfc-step-body h4 { font-family: 'Oswald', sans-serif; color: var(--accent); margin-bottom: 0.3rem; }
+.tfc-step-body p  { color: var(--muted); font-size: 0.95rem; }
+
+/* ==================== ACCORDION (Ejercicios) ==================== */
+.accordion { display: flex; flex-direction: column; gap: 1rem; }
+.acc-item {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+}
+.acc-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.1rem 1.5rem; cursor: pointer;
+  transition: background 0.25s;
+}
+.acc-header:hover { background: rgba(100,181,246,0.06); }
+.acc-header .ex-num {
+  font-family: 'Oswald', sans-serif; color: var(--gold);
+  font-size: 0.8rem; letter-spacing: 2px; margin-bottom: 2px;
+}
+.acc-header h3 { font-size: 1rem; color: var(--text); font-family: 'Open Sans', sans-serif; }
+.acc-arrow {
+  font-size: 1.2rem; color: var(--muted);
+  transition: transform 0.3s; flex-shrink: 0;
+}
+.acc-item.open .acc-arrow { transform: rotate(180deg); color: var(--gold); }
+.acc-body {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.5s ease, padding 0.3s;
+}
+.acc-item.open .acc-body { max-height: 3000px; }
+.acc-body-inner {
+  padding: 0 1.5rem 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.sol-label {
+  font-family: 'Oswald', sans-serif; font-size: 0.8rem;
+  letter-spacing: 2px; color: var(--accent);
+  display: block; padding: 1rem 0 0.5rem;
+}
+.step { margin: 0.8rem 0; font-size: 1rem; }
+.step.highlight {
+  background: rgba(201,162,39,0.08);
+  border-left: 3px solid var(--gold);
+  padding: 0.6rem 0.8rem; border-radius: 4px;
+}
+.note-box {
+  background: rgba(100,181,246,0.07);
+  border: 1px solid rgba(100,181,246,0.25);
+  border-radius: 8px; padding: 0.8rem 1rem;
+  font-size: 0.9rem; color: var(--muted);
+  margin-top: 1rem;
+}
+.note-box strong { color: var(--accent); }
+.result-box {
+  background: rgba(74,222,128,0.08);
+  border: 1px solid rgba(74,222,128,0.3);
+  border-radius: 8px; padding: 0.8rem 1rem;
+  margin-top: 1rem; text-align: center;
+  font-size: 1.1rem; color: var(--success);
+  font-weight: 600;
+}
+
+/* ==================== PRACTICE EXERCISES ==================== */
+.practice-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+.prac-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.25rem;
+  transition: border-color 0.3s;
+}
+.prac-card:hover { border-color: rgba(201,162,39,0.4); }
+.prac-card .pnum {
+  font-family: 'Oswald', sans-serif; font-size: 0.75rem;
+  letter-spacing: 2px; color: var(--gold); margin-bottom: 0.5rem;
+}
+.prac-card .integral { font-size: 1rem; margin-bottom: 0.8rem; min-height: 2.5rem; }
+.reveal-btn {
+  background: transparent; border: 1px solid var(--border);
+  color: var(--muted); padding: 6px 14px;
+  border-radius: 6px; cursor: pointer; font-size: 0.85rem;
+  transition: all 0.25s; width: 100%; margin-top: 0.5rem;
+}
+.reveal-btn:hover { border-color: var(--accent); color: var(--accent); }
+.prac-solution {
+  display: none; margin-top: 0.75rem;
+  padding: 0.75rem; border-radius: 8px;
+  background: rgba(74,222,128,0.07);
+  border: 1px solid rgba(74,222,128,0.25);
+  font-size: 0.95rem;
+}
+.prac-solution.visible { display: block; }
+.prac-solution .ans-label {
+  font-size: 0.75rem; color: var(--success);
+  font-weight: 700; letter-spacing: 1px;
+  display: block; margin-bottom: 0.3rem;
+}
+
+/* ==================== QUIZ (ICFES) ==================== */
+.quiz-intro {
+  background: linear-gradient(135deg, var(--navy3), var(--navy2));
+  border: 1px solid var(--gold); border-radius: var(--radius);
+  padding: 1.5rem 2rem; margin-bottom: 2.5rem;
+}
+.quiz-intro p { color: var(--muted); font-size: 0.95rem; margin-bottom: 0.5rem; }
+.quiz-intro p:first-child { color: var(--gold); font-weight: 700; font-family: 'Oswald'; font-size: 1rem; letter-spacing: 1px; }
+
+.quiz-question {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.5rem;
+  margin-bottom: 1.5rem; transition: border-color 0.3s;
+}
+.quiz-question .q-num {
+  font-family: 'Oswald', sans-serif; font-size: 0.8rem;
+  letter-spacing: 2px; color: var(--gold); margin-bottom: 0.5rem;
+}
+.quiz-question .context {
+  background: rgba(100,181,246,0.06);
+  border-left: 3px solid var(--accent);
+  padding: 0.75rem 1rem; border-radius: 0 6px 6px 0;
+  font-size: 0.92rem; color: var(--muted); margin-bottom: 1rem;
+  line-height: 1.6;
+}
+.quiz-question .q-text {
+  font-size: 1rem; font-weight: 600; color: var(--text);
+  margin-bottom: 1rem;
+}
+.options { display: flex; flex-direction: column; gap: 0.5rem; }
+.option {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; border-radius: 8px;
+  border: 1px solid var(--border); cursor: pointer;
+  transition: all 0.25s; font-size: 0.95rem;
+}
+.option:hover { background: rgba(100,181,246,0.07); border-color: var(--accent); }
+.option input[type="radio"] { accent-color: var(--gold); flex-shrink: 0; }
+.option.correct-ans { background: rgba(74,222,128,0.1); border-color: var(--success); color: var(--success); }
+.option.wrong-ans   { background: rgba(248,113,113,0.08); border-color: var(--error); color: var(--error); }
+.feedback {
+  display: none; margin-top: 0.75rem;
+  padding: 0.7rem 1rem; border-radius: 8px;
+  font-size: 0.9rem;
+}
+.feedback.correct { background: rgba(74,222,128,0.1); border: 1px solid var(--success); color: var(--success); display: block; }
+.feedback.incorrect { background: rgba(248,113,113,0.08); border: 1px solid var(--error); color: var(--error); display: block; }
+
+.quiz-submit {
+  text-align: center; margin-top: 2rem;
+}
+#quiz-result {
+  display: none; background: linear-gradient(135deg, var(--navy3), var(--navy2));
+  border: 2px solid var(--gold); border-radius: var(--radius);
+  padding: 2rem; text-align: center; margin-top: 2rem;
+}
+#quiz-result h3 { font-size: 2rem; color: var(--gold); margin-bottom: 0.5rem; }
+#quiz-result .score { font-size: 3.5rem; font-weight: 700; color: var(--accent); }
+#quiz-result .rank { font-family: 'Oswald', sans-serif; font-size: 1.3rem; color: var(--gold-light); margin-top: 0.5rem; }
+#quiz-result .rank-desc { color: var(--muted); margin-top: 0.5rem; }
+
+/* ==================== FOOTER ==================== */
+footer {
+  background: #060f1e; border-top: 1px solid var(--border);
+  padding: 3rem 1.5rem; text-align: center;
+}
+footer .footer-logo {
+  font-family: 'Oswald', sans-serif; font-size: 1.5rem;
+  color: var(--gold); margin-bottom: 0.5rem;
+}
+footer p { color: var(--muted); font-size: 0.9rem; }
+footer .footer-links {
+  display: flex; justify-content: center; gap: 1.5rem;
+  margin: 1rem 0; list-style: none;
+}
+footer .footer-links a { color: var(--muted); font-size: 0.85rem; }
+footer .footer-links a:hover { color: var(--gold); }
+
+/* ==================== REVEAL ANIMATION ==================== */
+.reveal {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ==================== MISC ==================== */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+@media(max-width:700px){ .two-col { grid-template-columns: 1fr; } }
+
+.badge {
+  display: inline-block; font-size: 0.75rem; font-weight: 700;
+  padding: 3px 10px; border-radius: 20px;
+  background: rgba(201,162,39,0.2); color: var(--gold);
+  border: 1px solid var(--gold); margin-left: 8px;
+}
+
+hr.section-divider {
+  border: none; border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ========== PROGRESS BAR ========== -->
+<div id="progress-bar"></div>
+
+<!-- ========== NAV ========== -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <span class="anchor">⚓</span>
+      ENAP · Cálculo Integral
+    </div>
+    <ul class="nav-links">
+      <li><a href="#sigma">Σ Sigma</a></li>
+      <li><a href="#riemann">∫ Riemann</a></li>
+      <li><a href="#propiedades">Propiedades</a></li>
+      <li><a href="#tfc">T.F.C.</a></li>
+      <li><a href="#resueltos">Ejercicios</a></li>
+      <li><a href="#practica">Práctica</a></li>
+      <li><a href="#icfes">Evaluación</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section class="hero" id="inicio">
+  <div class="hero-content">
+    <div class="hero-badge">⚓ &nbsp; ESCUELA NAVAL — CÁLCULO INTEGRAL</div>
+    <h1>Integrales<br/>Definidas</h1>
+    <p>Del área bajo una curva al cálculo de distancias, combustibles y fuerzas navales. Domina la herramienta matemática que todo oficial de mar debe conocer.</p>
+    <div class="hero-formula">
+      \[\int_a^b f(x)\,dx = \lim_{n\to\infty}\sum_{i=1}^{n} f(c_i)\,\Delta x = F(b) - F(a)\]
+    </div>
+    <br/>
+    <a href="#sigma" class="btn">Comenzar la Misión</a>
+    <a href="#icfes" class="btn btn-outline">Ir a Evaluación</a>
+  </div>
+  <div class="scroll-hint">Desplaza hacia abajo</div>
+</section>
+
+<!-- ========== APLICACIONES MILITARES ========== -->
+<section id="aplicaciones">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">⚓ Relevancia Operacional</span>
+      <h2>¿Por qué importa en la vida naval?</h2>
+      <p>Las integrales definidas no son solo matemáticas abstractas — son herramientas de misión crítica.</p>
+      <div class="gold-line"></div>
+    </div>
+    <div class="card-grid">
+      <div class="app-card reveal">
+        <div class="app-icon">🚢</div>
+        <div>
+          <h4>Distancia de Navegación</h4>
+          <p>La integral de la velocidad \(v(t)\) en el tiempo da la distancia total recorrida por el buque: \(\displaystyle d = \int_{t_1}^{t_2} v(t)\,dt\).</p>
+        </div>
+      </div>
+      <div class="app-card reveal">
+        <div class="app-icon">⛽</div>
+        <div>
+          <h4>Consumo de Combustible</h4>
+          <p>Si la tasa de consumo es \(r(t)\) litros/hora, el combustible total es \(\displaystyle C = \int_0^T r(t)\,dt\). Vital para autonomía de misión.</p>
+        </div>
+      </div>
+      <div class="app-card reveal">
+        <div class="app-icon">🌊</div>
+        <div>
+          <h4>Presión en Cascos</h4>
+          <p>La fuerza hidrostática sobre el casco de un submarino a profundidad \(h\) se calcula integrando la distribución de presión \(P(h) = \rho g h\).</p>
+        </div>
+      </div>
+      <div class="app-card reveal">
+        <div class="app-icon">🎯</div>
+        <div>
+          <h4>Balística y Trayectorias</h4>
+          <p>La distancia horizontal de un proyectil es la integral de su componente de velocidad. Esencial en cálculos de artillería naval.</p>
+        </div>
+      </div>
+      <div class="app-card reveal">
+        <div class="app-icon">🔧</div>
+        <div>
+          <h4>Trabajo Mecánico</h4>
+          <p>El trabajo realizado por los motores de un buque es \(\displaystyle W = \int_{x_1}^{x_2} F(x)\,dx\), integrando la fuerza a lo largo del desplazamiento.</p>
+        </div>
+      </div>
+      <div class="app-card reveal">
+        <div class="app-icon">📡</div>
+        <div>
+          <h4>Señales de Radar</h4>
+          <p>La energía total de una señal radar es la integral de su potencia en el tiempo: \(\displaystyle E = \int_0^T P(t)\,dt\). Determina el alcance de detección.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== NOTACIÓN SIGMA ========== -->
+<section id="sigma">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">Sección 1</span>
+      <h2>Notación Sigma \( \Sigma \)</h2>
+      <p>El lenguaje compacto de las sumas — base de las Sumas de Riemann.</p>
+      <div class="gold-line"></div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <div class="card reveal" style="margin-bottom:1rem;">
+          <h3 style="color:var(--gold);margin-bottom:0.8rem;">Definición</h3>
+          <p>La suma de \(n\) términos \(a_1, a_2, \ldots, a_n\) se escribe como:</p>
+          <div class="formula-box">
+            \[\sum_{i=1}^{n} a_i = a_1 + a_2 + \cdots + a_n\]
+          </div>
+          <ul style="color:var(--muted);font-size:0.9rem;margin-left:1.2rem;">
+            <li>\(i\) → índice de la suma</li>
+            <li>\(a_i\) → término i-ésimo</li>
+            <li>Límite inferior: \(i=1\), límite superior: \(n\)</li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <h3 style="color:var(--gold);margin-bottom:0.8rem;">Fórmulas Útiles</h3>
+          <table class="sigma-table">
+            <tr><th>Suma</th><th>Fórmula cerrada</th></tr>
+            <tr><td>\(\displaystyle\sum_{i=1}^{n} c\)</td><td>\(nc\)</td></tr>
+            <tr><td>\(\displaystyle\sum_{i=1}^{n} i\)</td><td>\(\dfrac{n(n+1)}{2}\)</td></tr>
+            <tr><td>\(\displaystyle\sum_{i=1}^{n} i^2\)</td><td>\(\dfrac{n(n+1)(2n+1)}{6}\)</td></tr>
+            <tr><td>\(\displaystyle\sum_{i=1}^{n} i^3\)</td><td>\(\left[\dfrac{n(n+1)}{2}\right]^2\)</td></tr>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div class="card reveal">
+          <h3 style="color:var(--gold);margin-bottom:1rem;">Ejemplos del Material</h3>
+          <p style="color:var(--muted);margin-bottom:0.5rem;"><strong>a)</strong> \(\displaystyle\sum_{i=1}^{6} i = 1+2+3+4+5+6 = 21\)</p>
+          <p style="color:var(--muted);margin-bottom:1.2rem;"><strong>b)</strong> \(\displaystyle\sum_{i=1}^{4} i^2 = 1+4+9+16 = 30\)</p>
+          <hr class="section-divider"/>
+          <p style="margin-bottom:0.5rem;"><strong style="color:var(--accent);">Ejemplo resuelto:</strong> Calcule \(\displaystyle\sum_{c=1}^{3}\left(2c^3 - \tfrac{1}{2}c + 2\right)\)</p>
+          <div style="color:var(--muted);font-size:0.9rem;margin-top:0.7rem;">
+            <p>\(c=1:\;2(1)^3 - \tfrac{1}{2}(1)+2 = 2-0.5+2 = 3.5\)</p>
+            <p>\(c=2:\;2(8)-1+2 = 17\)</p>
+            <p>\(c=3:\;2(27)-\tfrac{3}{2}+2 = 54.5\)</p>
+          </div>
+          <div class="result-box">
+            \[\sum_{c=1}^{3}\left(2c^3 - \tfrac{1}{2}c + 2\right) = 3.5 + 17 + 54.5 = \mathbf{75}\]
+          </div>
+          <div class="note-box" style="margin-top:0.8rem;">
+            <strong>⚠ Alerta:</strong> Si un término del sumando tiene división por cero para algún índice en el rango, la suma <em>no está definida</em>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SUMAS DE RIEMANN ========== -->
+<section id="riemann">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">Sección 2</span>
+      <h2>Sumas de Riemann</h2>
+      <p>Aproximando el área bajo una curva con rectángulos — el puente hacia la integral definida.</p>
+      <div class="gold-line"></div>
+    </div>
+
+    <div class="two-col" style="margin-bottom:2.5rem;">
+      <div class="reveal">
+        <div class="card" style="margin-bottom:1rem;">
+          <h3 style="color:var(--gold);margin-bottom:0.8rem;">Construcción</h3>
+          <p>Para hallar el área bajo \(f(x)\) en \([a,b]\), dividimos el intervalo en \(n\) subintervalos de ancho:</p>
+          <div class="formula-box blue">
+            \[\Delta x = \frac{b-a}{n}\]
+          </div>
+          <p style="margin-top:0.8rem;">En cada subintervalo tomamos un punto muestra \(c_i\) y formamos un rectángulo de área \(f(c_i)\,\Delta x\).</p>
+        </div>
+        <div class="card">
+          <h3 style="color:var(--gold);margin-bottom:0.8rem;">Suma inferior y superior</h3>
+          <div style="margin:0.5rem 0;">
+            <span style="color:var(--accent);">Suma inferior (rectángulos inscritos):</span>
+            \[s(n) = \sum_{i=1}^{n} f(m_i)\,\Delta x\]
+          </div>
+          <div style="margin:0.5rem 0;">
+            <span style="color:var(--gold);">Suma superior (rectángulos circunscritos):</span>
+            \[S(n) = \sum_{i=1}^{n} f(M_i)\,\Delta x\]
+          </div>
+          <p style="color:var(--muted);margin-top:0.5rem;">Por tanto: \(\;s(n) \leq \text{Área real} \leq S(n)\)</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="card">
+          <h3 style="color:var(--gold);margin-bottom:0.8rem;">La Integral Definida como Límite</h3>
+          <p>Cuando \(n \to \infty\), las aproximaciones convergen al valor exacto:</p>
+          <div class="formula-box">
+            \[\int_a^b f(x)\,dx = \lim_{n\to\infty}\sum_{i=1}^{n} f(c_i)\,\Delta x\]
+          </div>
+          <p style="color:var(--muted);margin-top:0.8rem;">Este es el <strong style="color:var(--accent);">Teorema de Riemann</strong>: si \(f\) es continua en \([a,b]\), entonces la integral definida existe y es única.</p>
+          <div class="note-box">
+            <strong>📌 Interpretación naval:</strong> Si \(v(t)\) es la velocidad de un buque, \(\int_0^T v(t)\,dt\) es la distancia total navegada, sin importar cuán variable sea la velocidad.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VISUALIZADOR INTERACTIVO -->
+    <div class="viz-wrapper reveal">
+      <h3 style="font-family:'Oswald',sans-serif;color:var(--gold);margin-bottom:0.5rem;">
+        🎮 Visualizador Interactivo — \(f(x) = x^2\) en \([0,\,3]\)
+      </h3>
+      <p style="color:var(--muted);font-size:0.88rem;margin-bottom:1rem;">Mueve el deslizador y observa cómo las sumas de Riemann se aproximan al área exacta \(\int_0^3 x^2\,dx = 9\).</p>
+      <canvas id="riemannCanvas" width="800" height="340"></canvas>
+      <div class="viz-controls">
+        <div class="control-group">
+          <label>NÚMERO DE RECTÁNGULOS: <strong id="nDisplay" style="color:var(--accent);">4</strong></label>
+          <input type="range" id="nSlider" min="1" max="80" value="4"/>
+        </div>
+        <div class="control-group">
+          <label>TIPO DE SUMA</label>
+          <div class="method-btns">
+            <button class="method-btn active" data-m="left">Izquierda</button>
+            <button class="method-btn" data-m="right">Derecha</button>
+            <button class="method-btn" data-m="mid">Punto Medio</button>
+          </div>
+        </div>
+      </div>
+      <div class="viz-stats">
+        <div class="stat-box">
+          <div class="val" id="approxArea">—</div>
+          <div class="lbl">Área Aproximada s(n)</div>
+        </div>
+        <div class="stat-box">
+          <div class="val">9.0000</div>
+          <div class="lbl">Área Exacta</div>
+        </div>
+        <div class="stat-box">
+          <div class="val" id="errorPct">—</div>
+          <div class="lbl">Error %</div>
+        </div>
+        <div class="stat-box">
+          <div class="val" id="nRects">4</div>
+          <div class="lbl">Rectángulos n</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PROPIEDADES ========== -->
+<section id="propiedades">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">Sección 3</span>
+      <h2>Propiedades de la Integral Definida</h2>
+      <p>Reglas operacionales que simplifican el cálculo — como las reglas de maniobra en alta mar.</p>
+      <div class="gold-line"></div>
+    </div>
+    <div class="props-grid">
+      <div class="prop-card reveal">
+        <div class="num">PROPIEDAD 01</div>
+        <div>\[\int_a^a f(x)\,dx = 0\]</div>
+        <p>Una integral con límites iguales es cero — no hay área si el intervalo no existe.</p>
+      </div>
+      <div class="prop-card reveal">
+        <div class="num">PROPIEDAD 02</div>
+        <div>\[\int_a^b f(x)\,dx = -\int_b^a f(x)\,dx\]</div>
+        <p>Invertir los límites cambia el signo. Navegar de regreso a la misma velocidad "des-acumula" la distancia.</p>
+      </div>
+      <div class="prop-card reveal">
+        <div class="num">PROPIEDAD 03</div>
+        <div>\[\int_a^b c\,dx = c(b-a)\]</div>
+        <p>La integral de una constante es la constante por la longitud del intervalo — área de un rectángulo.</p>
+      </div>
+      <div class="prop-card reveal">
+        <div class="num">PROPIEDAD 04</div>
+        <div>\[\int_a^b c\,f(x)\,dx = c\int_a^b f(x)\,dx\]</div>
+        <p>Una constante puede factorizarse fuera de la integral.</p>
+      </div>
+      <div class="prop-card reveal">
+        <div class="num">PROPIEDAD 05</div>
+        <div>\[\int_a^b [f\pm g]\,dx = \int_a^b f\,dx \pm \int_a^b g\,dx\]</div>
+        <p>La integral de una suma (o diferencia) es la suma (o diferencia) de las integrales.</p>
+      </div>
+      <div class="prop-card reveal">
+        <div class="num">PROPIEDAD 06</div>
+        <div>\[\int_a^b f\,dx = \int_a^c f\,dx + \int_c^b f\,dx\]</div>
+        <p>La integral sobre \([a,b]\) puede partirse en cualquier punto \(c\) intermedio — como un relevо de guardia.</p>
+      </div>
+      <div class="prop-card reveal">
+        <div class="num">PROPIEDAD 07</div>
+        <div>\[\text{Si }f(x)\geq 0\Rightarrow \int_a^b f(x)\,dx\geq 0\]</div>
+        <p>Si la función es no negativa, la integral es no negativa — el área no puede ser negativa.</p>
+      </div>
+      <div class="prop-card reveal">
+        <div class="num">PROPIEDAD 08</div>
+        <div>\[\text{Si }f\geq g\Rightarrow \int_a^b f\,dx\geq\int_a^b g\,dx\]</div>
+        <p>Si una función domina a otra en \([a,b]\), su integral también domina.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TEOREMA FUNDAMENTAL ========== -->
+<section id="tfc">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">Sección 4</span>
+      <h2>Teorema Fundamental del Cálculo</h2>
+      <p>El resultado más importante del cálculo — une la derivación y la integración en un principio elegante.</p>
+      <div class="gold-line"></div>
+    </div>
+
+    <div class="formula-box reveal" style="font-size:1.3rem;margin-bottom:2rem;">
+      \[\boxed{\int_a^b f(x)\,dx = F(x)\Big|_a^b = F(b) - F(a)}\]
+      <span style="color:var(--muted);font-size:0.85rem;display:block;margin-top:0.5rem;">donde \(F'(x) = f(x)\) (antiderivada de \(f\))</span>
+    </div>
+
+    <div class="two-col">
+      <div class="reveal">
+        <div class="card">
+          <h3 style="color:var(--gold);margin-bottom:1rem;">Procedimiento de aplicación</h3>
+          <div class="tfc-steps">
+            <div class="tfc-step">
+              <div class="tfc-step-body">
+                <h4>Identificar el integrando</h4>
+                <p>Reconocer la función \(f(x)\) a integrar y el intervalo \([a, b]\).</p>
+              </div>
+            </div>
+            <div class="tfc-step">
+              <div class="tfc-step-body">
+                <h4>Hallar la antiderivada \(F(x)\)</h4>
+                <p>Encontrar una función \(F\) tal que \(F'(x) = f(x)\). No es necesario incluir la constante \(+C\).</p>
+              </div>
+            </div>
+            <div class="tfc-step">
+              <div class="tfc-step-body">
+                <h4>Evaluar en los límites</h4>
+                <p>Calcular \(F(b) - F(a)\). Usar la notación \(F(x)\big|_a^b\).</p>
+              </div>
+            </div>
+            <div class="tfc-step">
+              <div class="tfc-step-body">
+                <h4>Reportar el resultado</h4>
+                <p>El resultado es un número real — el área neta bajo la curva (positiva sobre el eje, negativa bajo el eje).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="card">
+          <h3 style="color:var(--gold);margin-bottom:0.8rem;">Ejemplo Directo</h3>
+          <p>Calcular \(\displaystyle\int_1^4 (3x^2 - 2x)\,dx\)</p>
+          <div style="margin-top:1rem;color:var(--muted);font-size:0.95rem;">
+            <p><strong style="color:var(--accent);">Paso 1:</strong> Antiderivada: \(F(x) = x^3 - x^2\)</p>
+            <div class="formula-box blue" style="font-size:0.95rem;margin:0.7rem 0;">
+              \[F(x)\Big|_1^4 = F(4) - F(1)\]
+            </div>
+            <p><strong style="color:var(--accent);">Paso 2:</strong> \(F(4) = 64 - 16 = 48\)</p>
+            <p><strong style="color:var(--accent);">Paso 3:</strong> \(F(1) = 1 - 1 = 0\)</p>
+          </div>
+          <div class="result-box">\(\displaystyle\int_1^4(3x^2-2x)\,dx = 48 - 0 = \mathbf{48}\)</div>
+          <div class="note-box">
+            <strong>🚢 Contexto naval:</strong> Si \(f(t) = 3t^2-2t\) es la aceleración de un buque (m/s²), esta integral da el cambio de velocidad entre \(t=1\) y \(t=4\) segundos: 48 m/s.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 10 EJERCICIOS RESUELTOS ========== -->
+<section id="resueltos">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">Sección 5</span>
+      <h2>10 Ejercicios Resueltos</h2>
+      <p>Haz clic en cada ejercicio para desplegar la solución paso a paso.</p>
+      <div class="gold-line"></div>
+    </div>
+
+    <div class="accordion">
+
+      <!-- E1 -->
+      <div class="acc-item reveal">
+        <div class="acc-header">
+          <div>
+            <div class="ex-num">EJERCICIO 01</div>
+            <h3>Resolver \(\displaystyle\int_1^3 \sqrt[7]{x^3}\;dx\)</h3>
+          </div>
+          <span class="acc-arrow">▾</span>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="sol-label">▸ SOLUCIÓN</span>
+            <div class="step">Reescribir la raíz como potencia: \(\sqrt[7]{x^3} = x^{3/7}\)</div>
+            <div class="step">\[\int_1^3 x^{3/7}\,dx = \frac{x^{3/7+1}}{3/7+1}\Bigg|_1^3 = \frac{x^{10/7}}{10/7}\Bigg|_1^3 = \frac{7x^{10/7}}{10}\Bigg|_1^3\]</div>
+            <div class="step">\[= \frac{7(3)^{10/7}}{10} - \frac{7(1)^{10/7}}{10} = \frac{7(3)^{10/7}-7}{10} = \frac{7\!\left(\sqrt[7]{3^{10}}-1\right)}{10}\]</div>
+            <div class="result-box">\[\int_1^3\sqrt[7]{x^3}\,dx = \dfrac{7\!\left(\!\sqrt[7]{3^{10}}-1\right)}{10} \approx 2.66\]</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- E2 -->
+      <div class="acc-item reveal">
+        <div class="acc-header">
+          <div>
+            <div class="ex-num">EJERCICIO 02</div>
+            <h3>Hallar \(\displaystyle\int_1^2 \frac{-2}{7x^3}\;dx\)</h3>
+          </div>
+          <span class="acc-arrow">▾</span>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="sol-label">▸ SOLUCIÓN</span>
+            <div class="step">Reescribir: \(\dfrac{-2}{7x^3} = -\dfrac{2}{7}\,x^{-3}\)</div>
+            <div class="step">\[\int_1^2 -\frac{2}{7}x^{-3}\,dx = -\frac{2}{7}\cdot\frac{x^{-2}}{-2}\Bigg|_1^2 = \frac{x^{-2}}{7}\Bigg|_1^2 = \frac{1}{7x^2}\Bigg|_1^2\]</div>
+            <div class="step">\[= \frac{1}{7(2)^2} - \frac{1}{7(1)^2} = \frac{1}{28} - \frac{1}{7} = \frac{1-4}{28} = \frac{-3}{28}\]</div>
+            <div class="result-box">\[\int_1^2 \frac{-2}{7x^3}\,dx = -\dfrac{3}{28}\]</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- E3 -->
+      <div class="acc-item reveal">
+        <div class="acc-header">
+          <div>
+            <div class="ex-num">EJERCICIO 03</div>
+            <h3>Determinar \(\displaystyle\int_{-1}^{2} x^4(2x^3-1)^3\;dx\)</h3>
+          </div>
+          <span class="acc-arrow">▾</span>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="sol-label">▸ SOLUCIÓN</span>
+            <div class="note-box"><strong>Recuerda:</strong> \((a-b)^3 = a^3 - 3a^2b + 3ab^2 - b^3\)</div>
+            <div class="step" style="margin-top:0.8rem;">Expandir \((2x^3-1)^3 = 8x^9-12x^6+6x^3-1\)</div>
+            <div class="step">\[x^4(8x^9-12x^6+6x^3-1) = 8x^{13}-12x^{10}+6x^7-x^4\]</div>
+            <div class="step">\[\int_{-1}^{2}(8x^{13}-12x^{10}+6x^7-x^4)\,dx = \left(\frac{4x^{14}}{7}-\frac{12x^{11}}{11}+\frac{3x^8}{4}-\frac{x^5}{5}\right)\Bigg|_{-1}^{2}\]</div>
+            <div class="step highlight">Evaluando en \(x=2\) y \(x=-1\) y restando:</div>
+            <div class="result-box">\[\int_{-1}^{2}x^4(2x^3-1)^3\,dx = \dfrac{11{,}259{,}081}{1540}\approx 7311.09\]</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- E4 -->
+      <div class="acc-item reveal">
+        <div class="acc-header">
+          <div>
+            <div class="ex-num">EJERCICIO 04</div>
+            <h3>Calcular \(\displaystyle\int_{4/5}^{7/2} -\!\sqrt[3]{x^6}\;dx\)</h3>
+          </div>
+          <span class="acc-arrow">▾</span>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="sol-label">▸ SOLUCIÓN</span>
+            <div class="step">Reescribir: \(-\sqrt[3]{x^6} = -x^{6/3} = -x^2\)</div>
+            <div class="step">\[\int_{4/5}^{7/2}-x^2\,dx = -\frac{x^3}{3}\Bigg|_{4/5}^{7/2} = -\frac{(7/2)^3}{3}+\frac{(4/5)^3}{3}\]</div>
+            <div class="step">\[= -\frac{343/8}{3}+\frac{64/125}{3} = -\frac{343}{24}+\frac{64}{375}\]</div>
+            <div class="result-box">\[\int_{4/5}^{7/2}-\sqrt[3]{x^6}\,dx = -\dfrac{14121}{1000}\]</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- E5 -->
+      <div class="acc-item reveal">
+        <div class="acc-header">
+          <div>
+            <div class="ex-num">EJERCICIO 05</div>
+            <h3>Determinar \(\displaystyle\int_0^1 x(x-2)^6\;dx\)</h3>
+          </div>
+          <span class="acc-arrow">▾</span>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="sol-label">▸ SOLUCIÓN</span>
+            <div class="note-box"><strong>Recuerda:</strong> \((a-b)^6 = a^6-6a^5b+15a^4b^2-20a^3b^3+15a^2b^4-6ab^5+b^6\)</div>
+            <div class="step" style="margin-top:0.8rem;">Expandir \((x-2)^6 = x^6-12x^5+60x^4-160x^3+240x^2-192x+64\)</div>
+            <div class="step">Multiplicar por \(x\): \(x^7-12x^6+60x^5-160x^4+240x^3-192x^2+64x\)</div>
+            <div class="step">\[\int_0^1(\cdots)\,dx = \left(\frac{x^8}{8}-\frac{12x^7}{7}+10x^6-32x^5+60x^4-64x^3+32x^2\right)\Bigg|_0^1\]</div>
+            <div class="step">\[=\frac{1}{8}-\frac{12}{7}+10-32+60-64+32 = \frac{1}{8}-\frac{12}{7}+6 = \frac{7-96}{56}+6=\frac{-89}{56}+\frac{336}{56}\]</div>
+            <div class="result-box">\[\int_0^1 x(x-2)^6\,dx = \dfrac{247}{56}\]</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- E6 -->
+      <div class="acc-item reveal">
+        <div class="acc-header">
+          <div>
+            <div class="ex-num">EJERCICIO 06 — Sustitución</div>
+            <h3>Calcular \(\displaystyle\int_1^2 -\!\tfrac{4}{5}\,x^3\!\sqrt{6x^4-5}\;dx\)</h3>
+          </div>
+          <span class="acc-arrow">▾</span>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="sol-label">▸ SOLUCIÓN</span>
+            <div class="step highlight">Sea \(u = 6x^4-5 \Rightarrow du = 24x^3\,dx \Rightarrow \dfrac{du}{24}=x^3\,dx\)</div>
+            <div class="step">Nuevos límites: \(x=1\Rightarrow u=1;\quad x=2\Rightarrow u=91\)</div>
+            <div class="step">\[\int_1^{91}-\frac{4}{5}\sqrt{u}\cdot\frac{du}{24} = -\frac{4}{120}\int_1^{91}u^{1/2}\,du = -\frac{1}{30}\cdot\frac{2u^{3/2}}{3}\Bigg|_1^{91}\]</div>
+            <div class="step">\[= -\frac{1}{45}\left(91^{3/2}-1^{3/2}\right) = -\frac{1}{45}\left(\sqrt{91^3}-1\right)\]</div>
+            <div class="result-box">\[\int_1^2-\tfrac{4}{5}x^3\sqrt{6x^4-5}\,dx = -\dfrac{\sqrt{91^3}-1}{45}\]</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- E7 -->
+      <div class="acc-item reveal">
+        <div class="acc-header">
+          <div>
+            <div class="ex-num">EJERCICIO 07 — Sustitución</div>
+            <h3>Evaluar \(\displaystyle\int_0^1 u\sqrt{u^2+7}\;du\)</h3>
+          </div>
+          <span class="acc-arrow">▾</span>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="sol-label">▸ SOLUCIÓN</span>
+            <div class="step highlight">Sea \(n = u^2+7 \Rightarrow dn = 2u\,du \Rightarrow \dfrac{dn}{2}=u\,du\)</div>
+            <div class="step">Nuevos límites: \(u=0\Rightarrow n=7;\quad u=1\Rightarrow n=8\)</div>
+            <div class="step">\[\frac{1}{2}\int_7^{8}\sqrt{n}\,dn = \frac{1}{2}\cdot\frac{2n^{3/2}}{3}\Bigg|_7^8 = \frac{1}{3}\left(8^{3/2}-7^{3/2}\right)\]</div>
+            <div class="step">\[= \frac{1}{3}\left(\sqrt{512}-\sqrt{343}\right) = \frac{1}{3}(8\sqrt{8}-7\sqrt{7})\]</div>
+            <div class="result-box">\[\int_0^1 u\sqrt{u^2+7}\,du = \dfrac{1}{3}\!\left(\sqrt{512}-\sqrt{343}\right)\approx 1.65\]</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- E8 -->
+      <div class="acc-item reveal">
+        <div class="acc-header">
+          <div>
+            <div class="ex-num">EJERCICIO 08 — Sustitución</div>
+            <h3>Resolver \(\displaystyle\int_0^1 \frac{4x}{(7-x^2)^4}\;dx\)</h3>
+          </div>
+          <span class="acc-arrow">▾</span>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="sol-label">▸ SOLUCIÓN</span>
+            <div class="step highlight">Sea \(u = 7-x^2 \Rightarrow du = -2x\,dx \Rightarrow \dfrac{du}{-2}=x\,dx\)</div>
+            <div class="step">Nuevos límites: \(x=0\Rightarrow u=7;\quad x=1\Rightarrow u=6\)</div>
+            <div class="step">\[\int_7^6 \frac{4}{u^4}\cdot\frac{du}{-2} = -2\int_7^6 u^{-4}\,du = -2\cdot\frac{u^{-3}}{-3}\Bigg|_7^6 = \frac{2}{3}\cdot\frac{1}{u^3}\Bigg|_7^6\]</div>
+            <div class="step">Espera: ajusta el factor: \(\displaystyle4x\cdot\frac{du}{-2x} = -2\,du\)</div>
+            <div class="step">\[= \left(\frac{1}{6u^3}\right)\Bigg|_7^6 = \frac{1}{6}\!\left(\frac{1}{6^3}-\frac{1}{7^3}\right) = \frac{1}{6}\!\left(\frac{1}{216}-\frac{1}{343}\right)\]</div>
+            <div class="result-box">\[\int_0^1\frac{4x}{(7-x^2)^4}\,dx = \dfrac{1}{6}\!\left(\dfrac{1}{216}-\dfrac{1}{343}\right)\]</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- E9 -->
+      <div class="acc-item reveal">
+        <div class="acc-header">
+          <div>
+            <div class="ex-num">EJERCICIO 09 — Trigonométrica</div>
+            <h3>Calcular \(\displaystyle\int_0^{\pi/4}\frac{\sin x}{\cos^3 x}\;dx\)</h3>
+          </div>
+          <span class="acc-arrow">▾</span>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="sol-label">▸ SOLUCIÓN</span>
+            <div class="step">Reescribir: \(\dfrac{\sin x}{\cos^3 x} = \dfrac{\sin x}{\cos x}\cdot\dfrac{1}{\cos^2 x} = \tan x\sec^2 x\)</div>
+            <div class="step highlight">Sea \(u = \tan x \Rightarrow du = \sec^2 x\,dx\)</div>
+            <div class="step">Nuevos límites: \(x=0\Rightarrow u=0;\quad x=\pi/4\Rightarrow u=1\)</div>
+            <div class="step">\[\int_0^1 u\,du = \frac{u^2}{2}\Bigg|_0^1 = \frac{1}{2}-0 = \frac{1}{2}\]</div>
+            <div class="result-box">\[\int_0^{\pi/4}\frac{\sin x}{\cos^3 x}\,dx = \dfrac{1}{2}\]</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- E10 -->
+      <div class="acc-item reveal">
+        <div class="acc-header">
+          <div>
+            <div class="ex-num">EJERCICIO 10 — Trigonométrica</div>
+            <h3>Resolver \(\displaystyle\int_{-1/2}^{3/2}(x - \cos\pi x)\;dx\)</h3>
+          </div>
+          <span class="acc-arrow">▾</span>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="sol-label">▸ SOLUCIÓN</span>
+            <div class="note-box"><strong>Recuerda:</strong> \(\displaystyle\int\cos(\pi x)\,dx = \frac{\sin(\pi x)}{\pi}+C\)</div>
+            <div class="step" style="margin-top:0.8rem;">\[\int_{-1/2}^{3/2}(x-\cos\pi x)\,dx = \left(\frac{x^2}{2}-\frac{\sin\pi x}{\pi}\right)\Bigg|_{-1/2}^{3/2}\]</div>
+            <div class="step">Evaluar en \(x=\tfrac{3}{2}\): \(\;\dfrac{9/4}{2}-\dfrac{\sin(270°)}{\pi}= \dfrac{9}{8}-\dfrac{-1}{\pi}=\dfrac{9}{8}+\dfrac{1}{\pi}\)</div>
+            <div class="step">Evaluar en \(x=-\tfrac{1}{2}\): \(\;\dfrac{1/4}{2}-\dfrac{\sin(-90°)}{\pi}= \dfrac{1}{8}+\dfrac{1}{\pi}\)</div>
+            <div class="step">\[\left(\frac{9}{8}+\frac{1}{\pi}\right)-\left(\frac{1}{8}+\frac{1}{\pi}\right) = \frac{9}{8}-\frac{1}{8} = \frac{8}{8}\]</div>
+            <div class="result-box">\[\int_{-1/2}^{3/2}(x-\cos\pi x)\,dx = \mathbf{1}\]</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /accordion -->
+  </div>
+</section>
+
+<!-- ========== 10 EJERCICIOS DE PRÁCTICA ========== -->
+<section id="practica">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">Sección 6</span>
+      <h2>10 Ejercicios de Práctica</h2>
+      <p>Intenta resolverlos primero. Cuando estés listo, revela la respuesta.</p>
+      <div class="gold-line"></div>
+    </div>
+    <div class="practice-grid">
+
+      <div class="prac-card reveal">
+        <div class="pnum">PRÁCTICA 01</div>
+        <div class="integral">\(\displaystyle\int_0^3(2x^2-3x+1)\,dx\)</div>
+        <button class="reveal-btn" onclick="toggleSol(this)">Ver solución ▾</button>
+        <div class="prac-solution">
+          <span class="ans-label">✓ SOLUCIÓN</span>
+          \(\left[\dfrac{2x^3}{3}-\dfrac{3x^2}{2}+x\right]_0^3 = 18-\dfrac{27}{2}+3 = \dfrac{15}{2}\)
+        </div>
+      </div>
+
+      <div class="prac-card reveal">
+        <div class="pnum">PRÁCTICA 02</div>
+        <div class="integral">\(\displaystyle\int_1^4 \frac{3}{\sqrt{x}}\,dx\)</div>
+        <button class="reveal-btn" onclick="toggleSol(this)">Ver solución ▾</button>
+        <div class="prac-solution">
+          <span class="ans-label">✓ SOLUCIÓN</span>
+          \(\left[6\sqrt{x}\right]_1^4 = 6(2)-6(1) = 12-6 = \mathbf{6}\)
+        </div>
+      </div>
+
+      <div class="prac-card reveal">
+        <div class="pnum">PRÁCTICA 03</div>
+        <div class="integral">\(\displaystyle\int_0^{\pi} 2\sin x\,dx\)</div>
+        <button class="reveal-btn" onclick="toggleSol(this)">Ver solución ▾</button>
+        <div class="prac-solution">
+          <span class="ans-label">✓ SOLUCIÓN</span>
+          \(\left[-2\cos x\right]_0^{\pi} = -2(-1)-(-2)(1) = 2+2 = \mathbf{4}\)
+        </div>
+      </div>
+
+      <div class="prac-card reveal">
+        <div class="pnum">PRÁCTICA 04</div>
+        <div class="integral">\(\displaystyle\int_1^e \frac{2}{x}\,dx\)</div>
+        <button class="reveal-btn" onclick="toggleSol(this)">Ver solución ▾</button>
+        <div class="prac-solution">
+          <span class="ans-label">✓ SOLUCIÓN</span>
+          \(\left[2\ln x\right]_1^e = 2\ln e - 2\ln 1 = 2(1)-0 = \mathbf{2}\)
+        </div>
+      </div>
+
+      <div class="prac-card reveal">
+        <div class="pnum">PRÁCTICA 05</div>
+        <div class="integral">\(\displaystyle\int_0^2 x^2(x-1)\,dx\)</div>
+        <button class="reveal-btn" onclick="toggleSol(this)">Ver solución ▾</button>
+        <div class="prac-solution">
+          <span class="ans-label">✓ SOLUCIÓN</span>
+          \(\displaystyle\int_0^2(x^3-x^2)\,dx = \left[\dfrac{x^4}{4}-\dfrac{x^3}{3}\right]_0^2 = 4-\dfrac{8}{3} = \dfrac{4}{3}\)
+        </div>
+      </div>
+
+      <div class="prac-card reveal">
+        <div class="pnum">PRÁCTICA 06 — Sustitución</div>
+        <div class="integral">\(\displaystyle\int_0^1 x^2(x^3+1)^4\,dx\)</div>
+        <button class="reveal-btn" onclick="toggleSol(this)">Ver solución ▾</button>
+        <div class="prac-solution">
+          <span class="ans-label">✓ SOLUCIÓN</span>
+          Sea \(u=x^3+1\), \(du=3x^2\,dx\). Límites: \(u\in[1,2]\)<br/>
+          \(\dfrac{1}{3}\!\int_1^2 u^4\,du = \dfrac{1}{3}\cdot\dfrac{u^5}{5}\Big|_1^2 = \dfrac{32-1}{15} = \mathbf{\dfrac{31}{15}}\)
+        </div>
+      </div>
+
+      <div class="prac-card reveal">
+        <div class="pnum">PRÁCTICA 07 — Identidad trigonométrica</div>
+        <div class="integral">\(\displaystyle\int_0^{\pi/2}\cos^2 x\,dx\)</div>
+        <button class="reveal-btn" onclick="toggleSol(this)">Ver solución ▾</button>
+        <div class="prac-solution">
+          <span class="ans-label">✓ SOLUCIÓN</span>
+          Usar \(\cos^2 x = \dfrac{1+\cos 2x}{2}\):<br/>
+          \(\left[\dfrac{x}{2}+\dfrac{\sin 2x}{4}\right]_0^{\pi/2} = \dfrac{\pi}{4}+0 = \mathbf{\dfrac{\pi}{4}}\)
+        </div>
+      </div>
+
+      <div class="prac-card reveal">
+        <div class="pnum">PRÁCTICA 08</div>
+        <div class="integral">\(\displaystyle\int_1^3 \frac{x^2+1}{x^2}\,dx\)</div>
+        <button class="reveal-btn" onclick="toggleSol(this)">Ver solución ▾</button>
+        <div class="prac-solution">
+          <span class="ans-label">✓ SOLUCIÓN</span>
+          \(\displaystyle\int_1^3\!\left(1+x^{-2}\right)dx = \left[x-\dfrac{1}{x}\right]_1^3 = \left(3-\dfrac{1}{3}\right)-(1-1) = \mathbf{\dfrac{8}{3}}\)
+        </div>
+      </div>
+
+      <div class="prac-card reveal">
+        <div class="pnum">PRÁCTICA 09 — Sustitución</div>
+        <div class="integral">\(\displaystyle\int_0^2 x\,e^{x^2}\,dx\)</div>
+        <button class="reveal-btn" onclick="toggleSol(this)">Ver solución ▾</button>
+        <div class="prac-solution">
+          <span class="ans-label">✓ SOLUCIÓN</span>
+          Sea \(u=x^2\), \(du=2x\,dx\). Límites: \(u\in[0,4]\)<br/>
+          \(\dfrac{1}{2}\!\int_0^4 e^u\,du = \dfrac{1}{2}\left[e^u\right]_0^4 = \dfrac{e^4-1}{2}\approx\mathbf{26.80}\)
+        </div>
+      </div>
+
+      <div class="prac-card reveal">
+        <div class="pnum">PRÁCTICA 10 — Valor absoluto</div>
+        <div class="integral">\(\displaystyle\int_{-2}^{2}|x-1|\,dx\)</div>
+        <button class="reveal-btn" onclick="toggleSol(this)">Ver solución ▾</button>
+        <div class="prac-solution">
+          <span class="ans-label">✓ SOLUCIÓN</span>
+          Partir en \(x=1\):<br/>
+          \(\displaystyle\int_{-2}^1(1-x)\,dx + \int_1^2(x-1)\,dx\)<br/>
+          \(= \left[x-\dfrac{x^2}{2}\right]_{-2}^1 + \left[\dfrac{x^2}{2}-x\right]_1^2 = \dfrac{9}{2}+\dfrac{1}{2} = \mathbf{5}\)
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== EVALUACIÓN ICFES ========== -->
+<section id="icfes">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">Sección 7</span>
+      <h2>Evaluación tipo ICFES</h2>
+      <p>10 preguntas con contexto naval y militar. Demuestra tu dominio operacional.</p>
+      <div class="gold-line"></div>
+    </div>
+
+    <div class="quiz-intro reveal">
+      <p>⚓ INSTRUCCIONES OPERACIONALES</p>
+      <p>Cada pregunta está contextualizada en escenarios reales de la vida naval y militar colombiana. Lee el contexto con atención, analiza la situación y selecciona la respuesta correcta. Al finalizar, haz clic en <strong>"Reportar Resultados"</strong> para conocer tu calificación y rango obtenido.</p>
+      <p>📋 Tiempo estimado: 25 minutos &nbsp;|&nbsp; Puntaje máximo: 10 puntos</p>
+    </div>
+
+    <!-- Q1 -->
+    <div class="quiz-question reveal" data-correct="B">
+      <div class="q-num">PREGUNTA 01</div>
+      <div class="context">
+        Un buque de la Armada Nacional realiza una maniobra de aceleración en aguas del Caribe. La velocidad del buque, en metros por segundo, está modelada por la función \(v(t) = 3t^2 + 2t\), donde \(t\) es el tiempo en segundos. Un oficial de navegación necesita determinar la distancia total recorrida durante los primeros 4 segundos de la maniobra. Por el Teorema Fundamental del Cálculo, la distancia recorrida corresponde a la integral definida de la velocidad.
+      </div>
+      <div class="q-text">¿Cuál es la distancia total recorrida por el buque durante los primeros 4 segundos?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q1" value="A"/> A) &nbsp; 64 metros</label>
+        <label class="option"><input type="radio" name="q1" value="B"/> B) &nbsp; 80 metros</label>
+        <label class="option"><input type="radio" name="q1" value="C"/> C) &nbsp; 48 metros</label>
+        <label class="option"><input type="radio" name="q1" value="D"/> D) &nbsp; 96 metros</label>
+      </div>
+      <div class="feedback correct" style="display:none;">✓ Correcto. \(\int_0^4(3t^2+2t)\,dt = [t^3+t^2]_0^4 = 64+16 = 80\) m.</div>
+      <div class="feedback incorrect" style="display:none;">✗ Incorrecto. La respuesta correcta es B. \(\int_0^4(3t^2+2t)\,dt = [t^3+t^2]_0^4 = 64+16 = 80\) m.</div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="quiz-question reveal" data-correct="B">
+      <div class="q-num">PREGUNTA 02</div>
+      <div class="context">
+        La tasa de consumo de combustible de un buque de la Armada, expresada en litros por hora, está dada por la función \(r(t) = 50 + 10\sin t\), donde \(t\) es el tiempo en horas. El oficial de aprovisionamiento necesita calcular el combustible total consumido durante las primeras \(\pi\) horas de navegación para planificar la logística de la misión.
+      </div>
+      <div class="q-text">¿Cuántos litros de combustible se consumen en ese período?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q2" value="A"/> A) &nbsp; \(50\pi\) litros</label>
+        <label class="option"><input type="radio" name="q2" value="B"/> B) &nbsp; \(50\pi + 20\) litros</label>
+        <label class="option"><input type="radio" name="q2" value="C"/> C) &nbsp; \(50\pi - 20\) litros</label>
+        <label class="option"><input type="radio" name="q2" value="D"/> D) &nbsp; \(100\pi\) litros</label>
+      </div>
+      <div class="feedback correct" style="display:none;">✓ Correcto. \(\int_0^{\pi}(50+10\sin t)\,dt = [50t-10\cos t]_0^{\pi} = (50\pi+10)-(0-10) = 50\pi+20\).</div>
+      <div class="feedback incorrect" style="display:none;">✗ Incorrecto. \(\int_0^{\pi}(50+10\sin t)\,dt = [50t-10\cos t]_0^{\pi} = 50\pi+20\). Respuesta: B.</div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="quiz-question reveal" data-correct="B">
+      <div class="q-num">PREGUNTA 03</div>
+      <div class="context">
+        Durante un ejercicio de tiro naval, un instructor registra los impactos por ronda de práctica. Para las primeras 5 rondas, los impactos por ronda están dados por \(a_i = i^2 - i + 1\), donde \(i\) es el número de la ronda \((i = 1, 2, 3, 4, 5)\). El oficial al mando solicita el total de impactos acumulados en las 5 rondas, expresado mediante notación sigma: \(\sum_{i=1}^{5}(i^2 - i + 1)\).
+      </div>
+      <div class="q-text">¿Cuál es el total de impactos registrados en las 5 rondas?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q3" value="A"/> A) &nbsp; 35 impactos</label>
+        <label class="option"><input type="radio" name="q3" value="B"/> B) &nbsp; 45 impactos</label>
+        <label class="option"><input type="radio" name="q3" value="C"/> C) &nbsp; 55 impactos</label>
+        <label class="option"><input type="radio" name="q3" value="D"/> D) &nbsp; 40 impactos</label>
+      </div>
+      <div class="feedback correct" style="display:none;">✓ Correcto. Los términos son: 1, 3, 7, 13, 21. Suma = 45.</div>
+      <div class="feedback incorrect" style="display:none;">✗ Incorrecto. Términos: \(i=1:1,\;i=2:3,\;i=3:7,\;i=4:13,\;i=5:21\). Suma = 45. Respuesta: B.</div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="quiz-question reveal" data-correct="B">
+      <div class="q-num">PREGUNTA 04</div>
+      <div class="context">
+        Un submarino de la Armada inicia un descenso de emergencia. La tasa de variación de su profundidad respecto al tiempo está dada por \(f(t) = 2t + 1\) metros por minuto, donde \(t\) es el tiempo en minutos. El oficial de maniobras sabe que \(F(t) = t^2 + t\) es una antiderivada de \(f(t)\), y necesita calcular la profundidad alcanzada desde \(t=0\) hasta \(t=3\) minutos aplicando el Teorema Fundamental del Cálculo.
+      </div>
+      <div class="q-text">¿A qué profundidad (en metros) se encuentra el submarino después de 3 minutos de descenso?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q4" value="A"/> A) &nbsp; 10 metros</label>
+        <label class="option"><input type="radio" name="q4" value="B"/> B) &nbsp; 12 metros</label>
+        <label class="option"><input type="radio" name="q4" value="C"/> C) &nbsp; 8 metros</label>
+        <label class="option"><input type="radio" name="q4" value="D"/> D) &nbsp; 15 metros</label>
+      </div>
+      <div class="feedback correct" style="display:none;">✓ Correcto. \(F(3)-F(0) = (9+3)-(0+0) = 12\) metros.</div>
+      <div class="feedback incorrect" style="display:none;">✗ Incorrecto. \(F(3)-F(0) = (9+3)-0 = 12\) metros. Respuesta: B.</div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="quiz-question reveal" data-correct="A">
+      <div class="q-num">PREGUNTA 05</div>
+      <div class="context">
+        Un ingeniero naval analiza dos sistemas de propulsión del buque insignia de la Armada. Mediante mediciones, establece que \(\int_0^4 f(x)\,dx = 10\) y \(\int_0^4 g(x)\,dx = 6\), donde \(f(x)\) y \(g(x)\) representan las eficiencias (en unidades de potencia) de cada sistema. Para una configuración combinada que pondera cada sistema, el oficial necesita calcular \(\int_0^4[3f(x) - 2g(x)]\,dx\).
+      </div>
+      <div class="q-text">¿Cuál es el valor de la integral de la configuración combinada?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q5" value="A"/> A) &nbsp; 18</label>
+        <label class="option"><input type="radio" name="q5" value="B"/> B) &nbsp; 24</label>
+        <label class="option"><input type="radio" name="q5" value="C"/> C) &nbsp; 12</label>
+        <label class="option"><input type="radio" name="q5" value="D"/> D) &nbsp; 30</label>
+      </div>
+      <div class="feedback correct" style="display:none;">✓ Correcto. Por linealidad: \(3(10) - 2(6) = 30 - 12 = 18\).</div>
+      <div class="feedback incorrect" style="display:none;">✗ Incorrecto. Usar linealidad: \(3\int f\,dx - 2\int g\,dx = 30-12 = 18\). Respuesta: A.</div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="quiz-question reveal" data-correct="C">
+      <div class="q-num">PREGUNTA 06</div>
+      <div class="context">
+        Un analista de armamento de la Infantería de Marina estudia el movimiento de un torpedo experimental. La velocidad del torpedo en m/s, durante los primeros 6 segundos de su trayectoria, está descrita por \(v(t) = 6t - t^2\). Para determinar el alcance efectivo del arma, el analista necesita calcular el desplazamiento total del torpedo integrando su velocidad:  \(\int_0^6 (6t - t^2)\,dt\).
+      </div>
+      <div class="q-text">¿Cuál es el desplazamiento total del torpedo (en metros)?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q6" value="A"/> A) &nbsp; 24 metros</label>
+        <label class="option"><input type="radio" name="q6" value="B"/> B) &nbsp; 48 metros</label>
+        <label class="option"><input type="radio" name="q6" value="C"/> C) &nbsp; 36 metros</label>
+        <label class="option"><input type="radio" name="q6" value="D"/> D) &nbsp; 18 metros</label>
+      </div>
+      <div class="feedback correct" style="display:none;">✓ Correcto. \(\left[3t^2-\dfrac{t^3}{3}\right]_0^6 = 108 - 72 = 36\) metros.</div>
+      <div class="feedback incorrect" style="display:none;">✗ Incorrecto. \([3t^2-t^3/3]_0^6 = 3(36)-216/3 = 108-72 = 36\) m. Respuesta: C.</div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="quiz-question reveal" data-correct="B">
+      <div class="q-num">PREGUNTA 07</div>
+      <div class="context">
+        El departamento de oceanografía de la Escuela Naval estudia las corrientes marinas del Pacífico colombiano. La velocidad de una corriente en función de la profundidad está modelada por \(f(x) = 2x(x^2+1)^3\), donde \(x\) se mide en decámetros. Para estimar el flujo total de agua entre las profundidades \(x=0\) y \(x=2\), un cadete debe calcular \(\int_0^2 2x(x^2+1)^3\,dx\) usando sustitución.
+      </div>
+      <div class="q-text">¿Cuál es el valor de la integral que representa el flujo total?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q7" value="A"/> A) &nbsp; 120</label>
+        <label class="option"><input type="radio" name="q7" value="B"/> B) &nbsp; 156</label>
+        <label class="option"><input type="radio" name="q7" value="C"/> C) &nbsp; 100</label>
+        <label class="option"><input type="radio" name="q7" value="D"/> D) &nbsp; 180</label>
+      </div>
+      <div class="feedback correct" style="display:none;">✓ Correcto. Sea \(u=x^2+1\), \(du=2x\,dx\). Límites: \(u\in[1,5]\). \(\int_1^5 u^3\,du = [u^4/4]_1^5 = 625/4-1/4 = 156\).</div>
+      <div class="feedback incorrect" style="display:none;">✗ Incorrecto. Con \(u=x^2+1\): \(\int_1^5 u^3\,du = 624/4 = 156\). Respuesta: B.</div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="quiz-question reveal" data-correct="A">
+      <div class="q-num">PREGUNTA 08</div>
+      <div class="context">
+        El departamento de ingeniería de un buque de la Armada modela la resistencia al avance como función de la velocidad mediante \(R(v) = \sqrt{v}\) (en kilonewtons), donde \(v\) es la velocidad en nudos. El trabajo realizado contra la resistencia al acelerar de 1 a 9 nudos es proporcional a \(\int_1^9 \sqrt{v}\,dv\). El oficial de máquinas requiere este valor para dimensionar los motores.
+      </div>
+      <div class="q-text">¿Cuál es el valor de \(\displaystyle\int_1^9\sqrt{v}\,dv\)?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q8" value="A"/> A) &nbsp; \(\dfrac{52}{3}\)</label>
+        <label class="option"><input type="radio" name="q8" value="B"/> B) &nbsp; \(\dfrac{26}{3}\)</label>
+        <label class="option"><input type="radio" name="q8" value="C"/> C) &nbsp; 18</label>
+        <label class="option"><input type="radio" name="q8" value="D"/> D) &nbsp; \(\dfrac{26}{9}\)</label>
+      </div>
+      <div class="feedback correct" style="display:none;">✓ Correcto. \(\left[\dfrac{2v^{3/2}}{3}\right]_1^9 = \dfrac{2}{3}(27-1) = \dfrac{52}{3}\).</div>
+      <div class="feedback incorrect" style="display:none;">✗ Incorrecto. \([2v^{3/2}/3]_1^9 = 2/3\cdot 26 = 52/3\). Respuesta: A.</div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="quiz-question reveal" data-correct="B">
+      <div class="q-num">PREGUNTA 09</div>
+      <div class="context">
+        Durante una navegación costera de entrenamiento, un buque escuela sigue una ruta cuya velocidad es función del tiempo \(f(t)\). Los datos de la bitácora indican que \(\int_0^5 f(t)\,dt = 20\) millas náuticas y \(\int_0^3 f(t)\,dt = 12\) millas náuticas. El oficial de guardia necesita calcular únicamente la distancia recorrida entre los instantes \(t = 3\) h y \(t = 5\) h usando las propiedades de la integral definida.
+      </div>
+      <div class="q-text">¿Cuántas millas náuticas recorre el buque entre \(t=3\) y \(t=5\) horas?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q9" value="A"/> A) &nbsp; 32 millas náuticas</label>
+        <label class="option"><input type="radio" name="q9" value="B"/> B) &nbsp; 8 millas náuticas</label>
+        <label class="option"><input type="radio" name="q9" value="C"/> C) &nbsp; 15 millas náuticas</label>
+        <label class="option"><input type="radio" name="q9" value="D"/> D) &nbsp; 6 millas náuticas</label>
+      </div>
+      <div class="feedback correct" style="display:none;">✓ Correcto. Por la propiedad aditiva: \(\int_3^5 f\,dt = \int_0^5 f\,dt - \int_0^3 f\,dt = 20-12 = 8\) mn.</div>
+      <div class="feedback incorrect" style="display:none;">✗ Incorrecto. \(\int_3^5 = \int_0^5 - \int_0^3 = 20-12 = 8\) mn. Respuesta: B.</div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="quiz-question reveal" data-correct="B">
+      <div class="q-num">PREGUNTA 10</div>
+      <div class="context">
+        El oficial de máquinas de una fragata monitorea la temperatura del motor durante las primeras 4 horas de operación. La temperatura en grados Celsius está modelada por \(T(t) = t^2 + 2t + 100\). Para el reporte de mantenimiento, se requiere calcular la temperatura promedio durante ese período, usando la fórmula del valor promedio de una función:
+        \[T_{\text{prom}} = \frac{1}{b-a}\int_a^b T(t)\,dt\]
+        con \(a=0\) y \(b=4\).
+      </div>
+      <div class="q-text">¿Cuál es la temperatura promedio del motor durante las 4 horas?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q10" value="A"/> A) &nbsp; 100 °C</label>
+        <label class="option"><input type="radio" name="q10" value="B"/> B) &nbsp; \(\dfrac{328}{3}\) °C \(\approx 109.3\) °C</label>
+        <label class="option"><input type="radio" name="q10" value="C"/> C) &nbsp; 120 °C</label>
+        <label class="option"><input type="radio" name="q10" value="D"/> D) &nbsp; \(\dfrac{416}{3}\) °C</label>
+      </div>
+      <div class="feedback correct" style="display:none;">✓ Correcto. \(\int_0^4(t^2+2t+100)\,dt = \left[\frac{t^3}{3}+t^2+100t\right]_0^4 = \frac{64}{3}+16+400 = \frac{1312}{3}\). Promedio: \(\frac{1}{4}\cdot\frac{1312}{3} = \frac{328}{3}\approx 109.3\)°C.</div>
+      <div class="feedback incorrect" style="display:none;">✗ Incorrecto. \(\frac{1}{4}\int_0^4(t^2+2t+100)\,dt = \frac{1312}{12} = \frac{328}{3}\approx 109.3\)°C. Respuesta: B.</div>
+    </div>
+
+    <!-- SUBMIT -->
+    <div class="quiz-submit reveal">
+      <button class="btn" onclick="submitQuiz()">⚓ Reportar Resultados</button>
+    </div>
+
+    <div id="quiz-result">
+      <h3>🎖 Resultado Final</h3>
+      <div class="score" id="scoreDisplay">—</div>
+      <div style="color:var(--muted);font-size:1rem;">de 10 puntos</div>
+      <div class="rank" id="rankDisplay">—</div>
+      <div class="rank-desc" id="rankDesc">—</div>
+      <br/>
+      <button class="btn btn-outline" onclick="resetQuiz()">Reintentar Misión</button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="footer-logo">⚓ ENAP · Cálculo Integral</div>
+  <p>Material didáctico basado en los apuntes del Prof. Juan C. Acosta Jiménez</p>
+  <ul class="footer-links">
+    <li><a href="https://www.geogebra.org/m/ggdwqur7" target="_blank">Simulación GeoGebra</a></li>
+    <li><a href="https://es.symbolab.com" target="_blank">Symbolab</a></li>
+    <li><a href="https://www.wolframalpha.com" target="_blank">Wolfram Alpha</a></li>
+  </ul>
+  <p style="margin-top:1rem;font-size:0.8rem;">
+    Integrales Definidas · Sumas de Riemann · Teorema Fundamental del Cálculo
+  </p>
+</footer>
+
+<!-- ========== JAVASCRIPT ========== -->
+<script>
+/* ========== PROGRESS BAR ========== */
+window.addEventListener('scroll', () => {
+  const scrollTop = document.documentElement.scrollTop;
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  document.getElementById('progress-bar').style.width = (scrollTop / docH * 100) + '%';
+});
+
+/* ========== NAV ACTIVE ========== */
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const link = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+}, { threshold: 0.35 });
+sections.forEach(s => observer.observe(s));
+
+/* ========== REVEAL ON SCROLL ========== */
+const reveals = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach((e, idx) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), idx * 60);
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(r => revealObs.observe(r));
+
+/* ========== ACCORDION ========== */
+document.querySelectorAll('.acc-header').forEach(header => {
+  header.addEventListener('click', () => {
+    const item = header.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.acc-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+
+/* ========== PRACTICE REVEAL ========== */
+function toggleSol(btn) {
+  const sol = btn.nextElementSibling;
+  if (sol.classList.contains('visible')) {
+    sol.classList.remove('visible');
+    btn.textContent = 'Ver solución ▾';
+  } else {
+    sol.classList.add('visible');
+    btn.textContent = 'Ocultar solución ▴';
+    if (window.MathJax) MathJax.typesetPromise([sol]);
+  }
+}
+
+/* ========== RIEMANN VISUALIZER ========== */
+(function() {
+  const canvas = document.getElementById('riemannCanvas');
+  const ctx = canvas.getContext('2d');
+  const f = x => x * x;
+  const a = 0, b = 3, EXACT = 9;
+  let n = 4, method = 'left';
+
+  function toCanvas(x, y, pad, W, H, xMax, yMax) {
+    return {
+      px: pad.l + ((x - a) / (xMax - a)) * (W - pad.l - pad.r),
+      py: (H - pad.b) - (y / yMax) * (H - pad.t - pad.b)
+    };
+  }
+
+  function draw() {
+    const W = canvas.offsetWidth || 800;
+    canvas.width  = W;
+    canvas.height = Math.min(360, W * 0.45);
+    const H = canvas.height;
+    const pad = { l: 48, r: 20, t: 20, b: 38 };
+    const xMax = b, yMax = 10;
+
+    ctx.fillStyle = '#0a192f';
+    ctx.fillRect(0, 0, W, H);
+
+    // Grid
+    ctx.strokeStyle = 'rgba(100,181,246,0.08)';
+    ctx.lineWidth = 1;
+    for (let xi = 0; xi <= xMax; xi++) {
+      const p = toCanvas(xi, 0, pad, W, H, xMax, yMax);
+      ctx.beginPath(); ctx.moveTo(p.px, pad.t); ctx.lineTo(p.px, H - pad.b); ctx.stroke();
+    }
+    for (let yi = 0; yi <= yMax; yi += 2) {
+      const p = toCanvas(0, yi, pad, W, H, xMax, yMax);
+      ctx.beginPath(); ctx.moveTo(pad.l, p.py); ctx.lineTo(W - pad.r, p.py); ctx.stroke();
+    }
+
+    // Rectangles
+    const dx = (b - a) / n;
+    let approx = 0;
+    for (let i = 0; i < n; i++) {
+      const xL = a + i * dx, xR = xL + dx;
+      const xs = method === 'left' ? xL : method === 'right' ? xR : (xL + xR) / 2;
+      const ht = f(xs);
+      approx += ht * dx;
+      const pBL = toCanvas(xL, 0, pad, W, H, xMax, yMax);
+      const pTR = toCanvas(xR, ht, pad, W, H, xMax, yMax);
+      ctx.fillStyle = 'rgba(100,181,246,0.28)';
+      ctx.fillRect(pBL.px, pTR.py, pTR.px - pBL.px, pBL.py - pTR.py);
+      ctx.strokeStyle = 'rgba(100,181,246,0.7)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(pBL.px, pTR.py, pTR.px - pBL.px, pBL.py - pTR.py);
+    }
+
+    // Axes
+    const origin = toCanvas(0, 0, pad, W, H, xMax, yMax);
+    ctx.strokeStyle = '#c8d8e8'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, origin.py);
+    ctx.lineTo(W - pad.r, origin.py); ctx.stroke();
+
+    // Arrowheads
+    ctx.fillStyle = '#c8d8e8';
+    ctx.beginPath();
+    ctx.moveTo(W - pad.r + 2, origin.py);
+    ctx.lineTo(W - pad.r - 7, origin.py - 4);
+    ctx.lineTo(W - pad.r - 7, origin.py + 4);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(pad.l, pad.t - 2);
+    ctx.lineTo(pad.l - 4, pad.t + 8);
+    ctx.lineTo(pad.l + 4, pad.t + 8);
+    ctx.fill();
+
+    // Curve
+    ctx.strokeStyle = '#d4af37'; ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    for (let px = 0; px <= W - pad.l - pad.r; px++) {
+      const x = a + (px / (W - pad.l - pad.r)) * (b - a);
+      const p = toCanvas(x, f(x), pad, W, H, xMax, yMax);
+      px === 0 ? ctx.moveTo(p.px, p.py) : ctx.lineTo(p.px, p.py);
+    }
+    ctx.stroke();
+
+    // Axis tick labels
+    ctx.fillStyle = '#8892b0';
+    ctx.font = `${Math.max(10, H * 0.038)}px "Open Sans", sans-serif`;
+    ctx.textAlign = 'center';
+    for (let xi = 0; xi <= 3; xi++) {
+      const p = toCanvas(xi, 0, pad, W, H, xMax, yMax);
+      ctx.fillText(xi, p.px, origin.py + 18);
+    }
+    ctx.textAlign = 'right';
+    for (let yi = 0; yi <= 9; yi += 3) {
+      const p = toCanvas(0, yi, pad, W, H, xMax, yMax);
+      ctx.fillText(yi, pad.l - 5, p.py + 4);
+    }
+
+    // Labels
+    ctx.fillStyle = '#d4af37';
+    ctx.font = `bold ${Math.max(11, H * 0.04)}px "Open Sans", sans-serif`;
+    ctx.textAlign = 'left';
+    const pLbl = toCanvas(2.1, f(2.1), pad, W, H, xMax, yMax);
+    ctx.fillText('f(x) = x²', pLbl.px + 6, pLbl.py - 6);
+
+    ctx.fillStyle = '#c8d8e8'; ctx.font = 'italic 13px serif'; ctx.textAlign = 'center';
+    ctx.fillText('x', W - pad.r + 12, origin.py + 4);
+    ctx.fillText('y', pad.l, pad.t - 7);
+
+    // Stats
+    document.getElementById('approxArea').textContent = approx.toFixed(4);
+    document.getElementById('errorPct').textContent = (Math.abs(approx - EXACT) / EXACT * 100).toFixed(2) + '%';
+    document.getElementById('nDisplay').textContent = n;
+    document.getElementById('nRects').textContent = n;
+  }
+
+  document.getElementById('nSlider').addEventListener('input', e => {
+    n = +e.target.value; draw();
+  });
+  document.querySelectorAll('.method-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.method-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      method = btn.dataset.m; draw();
+    });
+  });
+
+  window.addEventListener('resize', draw);
+  draw();
+})();
+
+/* ========== QUIZ ========== */
+function submitQuiz() {
+  const questions = document.querySelectorAll('.quiz-question');
+  let score = 0;
+  questions.forEach(q => {
+    const correct = q.dataset.correct;
+    const selected = q.querySelector('input[type="radio"]:checked');
+    const options = q.querySelectorAll('.option');
+    const feedbacks = q.querySelectorAll('.feedback');
+
+    options.forEach(opt => {
+      const val = opt.querySelector('input').value;
+      if (val === correct) opt.classList.add('correct-ans');
+    });
+
+    if (selected) {
+      if (selected.value === correct) {
+        score++;
+        feedbacks[0].style.display = 'block'; // correct
+        feedbacks[1].style.display = 'none';
+      } else {
+        selected.parentElement.classList.add('wrong-ans');
+        feedbacks[1].style.display = 'block'; // incorrect
+        feedbacks[0].style.display = 'none';
+      }
+    } else {
+      feedbacks[1].style.display = 'block';
+      feedbacks[1].textContent = '⚠ No respondiste esta pregunta. ' + feedbacks[1].textContent;
+    }
+    // disable all
+    q.querySelectorAll('input[type="radio"]').forEach(i => i.disabled = true);
+  });
+
+  if (window.MathJax) MathJax.typesetPromise();
+
+  const result = document.getElementById('quiz-result');
+  result.style.display = 'block';
+  document.getElementById('scoreDisplay').textContent = score;
+
+  const ranks = [
+    { min: 10, rank: '🎖 ALMIRANTE DEL CÁLCULO', desc: '¡Dominio absoluto! Listo para liderar la flota matemática.' },
+    { min: 8, rank: '🏅 CAPITÁN DE FRAGATA', desc: 'Excelente desempeño. Comandas con precisión las integrales.' },
+    { min: 6, rank: '⚓ TENIENTE DE NAVÍO', desc: 'Buen manejo. Sigue practicando para dominar las aguas del cálculo.' },
+    { min: 4, rank: '🚢 GUARDIAMARINA', desc: 'Conocimiento básico. Repasa los teoremas y ejercicios.' },
+    { min: 0, rank: '🔭 CADETE EN FORMACIÓN', desc: 'Aún en entrenamiento. ¡Estudia el material y vuelve a intentarlo!' }
+  ];
+
+  const r = ranks.find(r => score >= r.min);
+  document.getElementById('rankDisplay').textContent = r.rank;
+  document.getElementById('rankDesc').textContent = r.desc;
+
+  result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function resetQuiz() {
+  document.querySelectorAll('.quiz-question').forEach(q => {
+    q.querySelectorAll('input[type="radio"]').forEach(i => { i.disabled = false; i.checked = false; });
+    q.querySelectorAll('.option').forEach(o => o.classList.remove('correct-ans','wrong-ans'));
+    q.querySelectorAll('.feedback').forEach(f => f.style.display = 'none');
+  });
+  document.getElementById('quiz-result').style.display = 'none';
+  document.getElementById('icfes').scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
